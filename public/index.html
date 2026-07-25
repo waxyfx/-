@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наша Пицца — Настоящая итальянская пицца</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#FFD400;
+  --yellow-deep:#F0C400;
+  --ink:#151515;
+  --ink-soft:#2A2A2A;
+  --cream:#FFFDF6;
+  --paper:#FFF9E6;
+  --stone:#8C8578;
+  --stone-light:#B9B2A2;
+  --white:#FFFFFF;
+  --line: rgba(21,21,21,.1);
+  --radius-s: 10px;
+  --radius-m: 18px;
+  --radius-l: 28px;
+  --shadow-soft: 0 20px 50px -20px rgba(21,21,21,.25);
+  --shadow-card: 0 10px 30px -12px rgba(21,21,21,.18);
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Manrope',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+.display{font-family:'Baloo 2',sans-serif;}
+::selection{background:var(--yellow);color:var(--ink);}
+
+.container{max-width:1240px;margin:0 auto;padding:0 32px;}
+.eyebrow{
+  font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--stone);display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--ink);border-radius:2px;}
+.section-head{max-width:640px;margin-bottom:56px;}
+.section-head h2{font-size:clamp(32px,4.2vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.01em;}
+.section-head p{margin-top:16px;font-size:17px;color:var(--stone);line-height:1.6;}
+.section{padding:120px 0;position:relative;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 30px;border-radius:999px;font-weight:700;font-size:15px;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .3s, color .3s;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--ink);color:var(--yellow);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 30px -10px rgba(21,21,21,.5);}
+.btn-secondary{background:var(--yellow);color:var(--ink);}
+.btn-secondary:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px rgba(255,212,0,.6);}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+.btn-ghost:hover{background:var(--ink);color:var(--yellow);}
+.btn-ghost-light{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.55);}
+.btn-ghost-light:hover{background:var(--white);color:var(--ink);}
+.btn-sm{padding:11px 20px;font-size:13px;border-radius:999px;}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease), transform .9s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-scale{opacity:0;transform:scale(.94);transition:opacity 1s var(--ease), transform 1s var(--ease);}
+.reveal-scale.in{opacity:1;transform:scale(1);}
+
+/* ============ HEADER ============ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:26px 0;transition:padding .4s var(--ease), background .4s var(--ease), box-shadow .4s var(--ease);
+}
+header .container{display:flex;align-items:center;justify-content:space-between;}
+header.scrolled{
+  padding:14px 0;background:rgba(255,253,246,.72);backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 8px 30px -20px rgba(21,21,21,.3);
+  border-bottom:1px solid rgba(21,21,21,.06);
+}
+.logo{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:26px;display:flex;align-items:center;gap:10px;letter-spacing:-.01em;
+  color:#fff;transition:color .4s var(--ease);}
+.logo .dot{width:10px;height:10px;background:var(--yellow);border-radius:50%;box-shadow:0 0 0 5px rgba(255,212,0,.25);}
+nav.main-nav{display:flex;align-items:center;gap:38px;}
+nav.main-nav a{font-weight:600;font-size:14.5px;position:relative;padding:4px 0;color:rgba(255,255,255,.85);transition:color .4s var(--ease);}
+nav.main-nav a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:#fff;transition:width .3s var(--ease), background .4s var(--ease);}
+nav.main-nav a:hover{color:#fff;}
+nav.main-nav a:hover::after{width:100%;}
+.header-actions{display:flex;align-items:center;gap:14px;}
+.burger{display:none;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);
+  align-items:center;justify-content:center;flex-direction:column;gap:4px;transition:background .4s var(--ease), border-color .4s var(--ease);}
+.burger span{width:18px;height:2px;background:#fff;border-radius:2px;transition:background .4s var(--ease);}
+
+/* header default (hero) light theme buttons */
+header:not(.scrolled) .btn-ghost{color:#fff;border-color:rgba(255,255,255,.6);}
+header:not(.scrolled) .btn-ghost:hover{background:#fff;color:var(--ink);}
+header:not(.scrolled) .btn-primary{background:#fff;color:var(--ink);}
+header:not(.scrolled) .btn-primary:hover{background:var(--yellow);}
+
+/* header scrolled (dark theme) */
+header.scrolled .logo{color:var(--ink);}
+header.scrolled nav.main-nav a{color:var(--ink-soft);}
+header.scrolled nav.main-nav a::after{background:var(--ink);}
+header.scrolled nav.main-nav a:hover{color:var(--ink);}
+header.scrolled .burger{background:var(--ink);border-color:transparent;}
+header.scrolled .burger span{background:var(--yellow);}
+header.scrolled .btn-ghost{color:var(--ink);border-color:var(--ink);}
+header.scrolled .btn-ghost:hover{background:var(--ink);color:var(--yellow);}
+header.scrolled .btn-primary{background:var(--ink);color:var(--yellow);}
+header.scrolled .btn-primary:hover{background:var(--ink);}
+.mobile-nav{position:fixed;inset:0;background:var(--ink);z-index:600;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:28px;transform:translateY(-100%);transition:transform .5s var(--ease);}
+.mobile-nav.open{transform:translateY(0);}
+.mobile-nav a{color:var(--cream);font-family:'Baloo 2',sans-serif;font-size:28px;font-weight:600;}
+.mobile-nav .close-m{position:absolute;top:26px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--yellow);
+  display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--ink);}
+
+/* ============ HERO ============ */
+.hero{position:relative;height:100vh;min-height:640px;display:flex;align-items:center;overflow:hidden;color:var(--white);}
+.hero-slides{position:absolute;inset:0;}
+.hero-slide{position:absolute;inset:0;opacity:0;transform:scale(1.12);transition:opacity 1.6s var(--ease), transform 6s linear;}
+.hero-slide.active{opacity:1;transform:scale(1);}
+.hero-slide img{width:100%;height:100%;object-fit:cover;}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg, rgba(15,15,15,.55) 0%, rgba(15,15,15,.35) 45%, rgba(15,15,15,.78) 100%);}
+.hero-content{position:relative;z-index:5;width:100%;}
+.hero-content .container{text-align:center;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);padding:9px 18px;border-radius:999px;
+  font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:26px;}
+.hero-content h1{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:clamp(46px,7.6vw,104px);
+  line-height:.98;letter-spacing:-.01em;text-shadow:0 8px 40px rgba(0,0,0,.25);}
+.hero-content .sub{margin-top:22px;font-size:clamp(17px,2vw,22px);font-weight:500;color:rgba(255,255,255,.88);
+  font-style:italic;font-family:'Baloo 2',sans-serif;}
+.hero-btns{margin-top:44px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.hero-nav-arrow{position:absolute;top:50%;translate:0 -50%;z-index:6;width:54px;height:54px;border-radius:50%;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);
+  color:var(--white);display:flex;align-items:center;justify-content:center;transition:background .3s, transform .3s;}
+.hero-nav-arrow:hover{background:var(--yellow);color:var(--ink);}
+.hero-nav-arrow.prev{left:28px;}
+.hero-nav-arrow.next{right:28px;}
+.hero-dots{position:absolute;bottom:36px;left:50%;translate:-50% 0;z-index:6;display:flex;gap:10px;}
+.hero-dots button{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4);transition:all .35s var(--ease);}
+.hero-dots button.active{background:var(--yellow);width:26px;border-radius:5px;}
+.scroll-cue{position:absolute;bottom:36px;right:40px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;color:rgba(255,255,255,.7);font-size:12px;letter-spacing:.1em;}
+.scroll-cue .line{width:1px;height:34px;background:linear-gradient(to bottom, rgba(255,255,255,.8), transparent);position:relative;overflow:hidden;}
+.scroll-cue .line i{position:absolute;top:-34px;left:0;width:100%;height:34px;background:var(--yellow);animation:cueMove 1.8s ease-in-out infinite;}
+@keyframes cueMove{50%{top:34px;}100%{top:34px;}}
+
+/* ============ ABOUT ============ */
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center;}
+.about-media{position:relative;border-radius:var(--radius-l);overflow:hidden;box-shadow:var(--shadow-soft);}
+.about-media img{width:100%;height:560px;object-fit:cover;transition:transform .8s var(--ease);}
+.about-media:hover img{transform:scale(1.05);}
+.about-badge{position:absolute;bottom:24px;left:24px;background:var(--yellow);color:var(--ink);padding:18px 22px;
+  border-radius:var(--radius-m);box-shadow:var(--shadow-card);}
+.about-badge b{font-family:'Baloo 2',sans-serif;font-size:26px;display:block;}
+.about-badge span{font-size:12.5px;font-weight:600;color:rgba(21,21,21,.7);}
+.about-text p{color:var(--stone);font-size:17px;line-height:1.75;margin-bottom:34px;}
+.feature-list{display:grid;gap:4px;}
+.feature-item{display:flex;align-items:flex-start;gap:16px;padding:16px 14px;border-radius:var(--radius-s);
+  transition:background .35s, transform .35s;}
+.feature-item:hover{background:var(--paper);transform:translateX(6px);}
+.feature-check{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--yellow);
+  display:flex;align-items:center;justify-content:center;font-size:14px;transition:background .3s, transform .3s;}
+.feature-item:hover .feature-check{background:var(--yellow);color:var(--ink);transform:rotate(-8deg) scale(1.08);}
+.feature-item h4{font-size:15.5px;font-weight:700;}
+.feature-item p{font-size:14px;color:var(--stone);margin-top:2px;}
+
+/* ============ MENU ============ */
+.menu-section{background:var(--ink);color:var(--cream);border-radius:56px;margin:0 20px;padding:110px 0;}
+.menu-section .section-head h2, .menu-section .eyebrow{color:var(--cream);}
+.menu-section .eyebrow::before{background:var(--yellow);}
+.menu-section .section-head p{color:rgba(255,253,246,.55);}
+.menu-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:52px;}
+.menu-tab{padding:12px 24px;border-radius:999px;border:1px solid rgba(255,253,246,.2);font-weight:700;
+  font-size:14px;color:rgba(255,253,246,.7);transition:all .35s var(--ease);}
+.menu-tab.active,.menu-tab:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow);}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.dish-card{background:#1E1E1E;border-radius:var(--radius-m);overflow:hidden;transition:transform .5s var(--ease), box-shadow .5s var(--ease);
+  border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;}
+.dish-card:hover{transform:translateY(-8px);box-shadow:0 26px 50px -20px rgba(0,0,0,.6);}
+.dish-media{position:relative;height:210px;overflow:hidden;}
+.dish-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);}
+.dish-card:hover .dish-media img{transform:scale(1.1);}
+.dish-tag{position:absolute;top:14px;left:14px;background:var(--yellow);color:var(--ink);font-size:11px;font-weight:800;
+  padding:5px 11px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em;}
+.dish-body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1;}
+.dish-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+.dish-top h4{font-family:'Baloo 2',sans-serif;font-size:19px;font-weight:600;}
+.dish-price{font-weight:800;color:var(--yellow);font-size:16px;white-space:nowrap;}
+.dish-body p{font-size:13.5px;color:rgba(255,253,246,.5);line-height:1.55;flex:1;}
+.dish-add{margin-top:12px;align-self:flex-start;display:flex;align-items:center;gap:8px;padding:10px 18px;
+  border-radius:999px;background:rgba(255,253,246,.08);color:var(--cream);font-weight:700;font-size:13px;
+  transition:background .3s, color .3s;}
+.dish-add:hover{background:var(--yellow);color:var(--ink);}
+.dish-add.added{background:var(--yellow);color:var(--ink);}
+.cart-pill{position:fixed;bottom:26px;right:26px;z-index:300;background:var(--ink);color:var(--yellow);
+  padding:15px 22px;border-radius:999px;display:flex;align-items:center;gap:10px;box-shadow:0 16px 40px -14px rgba(21,21,21,.6);
+  font-weight:800;font-size:14px;transform:translateY(140%);transition:transform .5s var(--ease);}
+.cart-pill.show{transform:translateY(0);}
+
+/* ============ GALLERY ============ */
+.gallery-grid{columns:4 240px;column-gap:20px;}
+.gallery-item{break-inside:avoid;margin-bottom:20px;border-radius:var(--radius-m);overflow:hidden;position:relative;
+  cursor:pointer;box-shadow:var(--shadow-card);}
+.gallery-item img{width:100%;display:block;transition:transform .7s var(--ease), filter .5s;}
+.gallery-item:hover img{transform:scale(1.08);}
+.gallery-item .g-overlay{position:absolute;inset:0;background:linear-gradient(0deg, rgba(21,21,21,.65), transparent 55%);
+  opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:16px;color:var(--white);font-weight:700;font-size:13px;}
+.gallery-item:hover .g-overlay{opacity:1;}
+.lightbox{position:fixed;inset:0;z-index:900;background:rgba(10,10,10,.94);display:flex;align-items:center;
+  justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s ease;}
+.lightbox.open{opacity:1;visibility:visible;}
+.lightbox img{max-width:88vw;max-height:82vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);}
+.lightbox-close{position:absolute;top:28px;right:34px;color:var(--white);font-size:20px;width:46px;height:46px;
+  border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;}
+.lightbox-nav{position:absolute;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;
+  background:rgba(255,255,255,.1);color:var(--white);display:flex;align-items:center;justify-content:center;}
+.lightbox-nav.prev{left:24px;}.lightbox-nav.next{right:24px;}
+
+/* ============ BRANCHES ============ */
+.branches-section{background:var(--paper);}
+.branches-count{display:inline-flex;align-items:center;gap:10px;background:var(--white);padding:10px 20px;
+  border-radius:999px;font-weight:700;font-size:14px;box-shadow:var(--shadow-card);margin-bottom:20px;}
+.branch-carousel{position:relative;border-radius:var(--radius-l);overflow:hidden;height:640px;box-shadow:var(--shadow-soft);}
+.branch-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s var(--ease);}
+.branch-slide.active{opacity:1;visibility:visible;z-index:2;}
+.branch-slide img{width:100%;height:100%;object-fit:cover;transition:transform 7s var(--ease), filter .8s;filter:brightness(.95);}
+.branch-slide.active img{transform:scale(1.08);}
+.branch-slide:hover img{transform:scale(1.14) !important;}
+.branch-scrim{position:absolute;inset:0;background:linear-gradient(90deg, rgba(15,15,15,.82) 0%, rgba(15,15,15,.35) 55%, rgba(15,15,15,.15) 100%);}
+.branch-info{position:absolute;left:0;bottom:0;padding:56px;max-width:600px;color:var(--white);z-index:3;}
+.branch-info .b-eyebrow{display:flex;align-items:center;gap:8px;color:var(--yellow);font-weight:800;font-size:13px;
+  text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;}
+.branch-info h3{font-family:'Baloo 2',sans-serif;font-size:clamp(30px,3.4vw,44px);margin-bottom:14px;}
+.branch-meta{display:flex;flex-direction:column;gap:8px;margin-bottom:30px;font-size:14.5px;color:rgba(255,255,255,.85);}
+.branch-meta div{display:flex;align-items:center;gap:10px;}
+.branch-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.branch-arrows{position:absolute;bottom:56px;right:56px;z-index:5;display:flex;gap:10px;}
+.branch-arrow{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);
+  backdrop-filter:blur(6px);color:var(--white);display:flex;align-items:center;justify-content:center;transition:.3s;}
+.branch-arrow:hover{background:var(--yellow);color:var(--ink);}
+.branch-thumbs{display:flex;gap:14px;margin-top:26px;overflow-x:auto;padding-bottom:6px;}
+.branch-thumb{flex:none;width:150px;height:96px;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;
+  opacity:.55;transition:opacity .35s, transform .35s;border:2px solid transparent;}
+.branch-thumb img{width:100%;height:100%;object-fit:cover;}
+.branch-thumb.active{opacity:1;border-color:var(--ink);transform:translateY(-4px);}
+.branch-thumb:hover{opacity:1;}
+.branch-thumb span{position:absolute;bottom:6px;left:8px;color:#fff;font-size:11px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.6);}
+
+/* mini map */
+.branch-map{margin-top:70px;border-radius:var(--radius-l);overflow:hidden;position:relative;height:420px;
+  background:
+    linear-gradient(0deg, transparent 24%, rgba(21,21,21,.05) 25%, rgba(21,21,21,.05) 26%, transparent 27%, transparent 74%, rgba(21,21,21,.05) 75%, rgba(21,21,21,.05) 76%, transparent 77%),
+    linear-gradient(90deg, transparent 24%, rgba(21,21,21,.05) 25%, rgba(21,21,21,.05) 26%, transparent 27%, transparent 74%, rgba(21,21,21,.05) 75%, rgba(21,21,21,.05) 76%, transparent 77%),
+    #F4EFDC;
+  background-size:80px 80px;box-shadow:var(--shadow-card);}
+.map-pin{position:absolute;width:34px;height:34px;transform:translate(-50%,-100%);cursor:pointer;}
+.map-pin svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(21,21,21,.35));transition:transform .3s var(--ease);}
+.map-pin:hover svg,.map-pin.active svg{transform:scale(1.25) translateY(-3px);}
+.map-popup{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50% 0;background:var(--white);border-radius:12px;
+  padding:12px 16px;width:190px;box-shadow:var(--shadow-soft);opacity:0;visibility:hidden;transform:translate(-50%,6px);
+  transition:.3s var(--ease);pointer-events:none;z-index:10;}
+.map-pin.active .map-popup{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto;}
+.map-popup b{font-size:13.5px;display:block;margin-bottom:2px;}
+.map-popup span{font-size:11.5px;color:var(--stone);}
+.map-popup a{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:800;color:var(--ink);text-decoration:underline;}
+
+/* ============ STATS ============ */
+.stats-section{background:var(--ink);color:var(--cream);}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
+.stat-item{padding:36px 16px;border-right:1px solid rgba(255,253,246,.1);}
+.stat-item:last-child{border-right:none;}
+.stat-item b{font-family:'Baloo 2',sans-serif;font-size:clamp(38px,5vw,64px);color:var(--yellow);display:block;line-height:1;}
+.stat-item span{display:block;margin-top:12px;font-size:14px;color:rgba(255,253,246,.6);font-weight:600;}
+
+/* ============ TESTIMONIALS ============ */
+.test-track-wrap{overflow:hidden;}
+.test-track{display:flex;gap:26px;transition:transform .8s var(--ease);}
+.test-card{flex:none;width:min(420px,86vw);background:var(--white);border-radius:var(--radius-m);padding:32px;
+  box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:18px;}
+.test-stars{color:var(--yellow);font-size:15px;letter-spacing:2px;}
+.test-card p{font-size:15.5px;line-height:1.65;color:var(--ink-soft);flex:1;}
+.test-person{display:flex;align-items:center;gap:14px;}
+.test-person img{width:48px;height:48px;border-radius:50%;object-fit:cover;}
+.test-person b{font-size:14.5px;display:block;}
+.test-person span{font-size:12.5px;color:var(--stone);}
+.test-dots{display:flex;gap:8px;justify-content:center;margin-top:40px;}
+.test-dots button{width:8px;height:8px;border-radius:50%;background:var(--line);transition:.3s;}
+.test-dots button.active{background:var(--ink);width:22px;border-radius:4px;}
+
+/* ============ RESERVATION ============ */
+.reserve-wrap{display:grid;grid-template-columns:.85fr 1.15fr;border-radius:var(--radius-l);overflow:hidden;box-shadow:var(--shadow-soft);}
+.reserve-side{background:var(--yellow);padding:60px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;}
+.reserve-side h3{font-family:'Baloo 2',sans-serif;font-size:36px;line-height:1.1;}
+.reserve-side p{margin-top:16px;color:rgba(21,21,21,.7);font-size:15px;line-height:1.6;max-width:320px;}
+.reserve-side .r-info{margin-top:40px;display:flex;flex-direction:column;gap:14px;font-weight:700;font-size:14.5px;}
+.reserve-form{background:var(--white);padding:60px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.field{margin-bottom:20px;}
+.field label{display:block;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--stone);margin-bottom:8px;}
+.field input,.field select,.field textarea{
+  width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:14.5px;
+  background:var(--cream);transition:border-color .3s, background .3s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink);background:var(--white);}
+.field textarea{resize:vertical;min-height:80px;}
+.reserve-submit{width:100%;padding:17px;border-radius:999px;background:var(--ink);color:var(--yellow);font-weight:800;
+  font-size:15px;margin-top:6px;transition:transform .3s var(--ease), box-shadow .3s;}
+.reserve-submit:hover{transform:translateY(-3px);box-shadow:0 16px 34px -14px rgba(21,21,21,.5);}
+.reserve-msg{margin-top:18px;padding:16px 18px;border-radius:12px;font-size:14px;font-weight:600;display:none;}
+.reserve-msg.ok{display:block;background:#EAF7E9;color:#2C7A2C;}
+.reserve-msg.err{display:block;background:#FBEAEA;color:#B23A3A;}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:stretch;}
+.contact-list{display:flex;flex-direction:column;gap:22px;}
+.contact-row{display:flex;gap:18px;align-items:flex-start;padding:20px;border-radius:var(--radius-s);transition:background .3s;}
+.contact-row:hover{background:var(--paper);}
+.c-icon{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--yellow);display:flex;
+  align-items:center;justify-content:center;}
+.contact-row b{display:block;font-size:15px;margin-bottom:3px;}
+.contact-row span{font-size:14px;color:var(--stone);}
+.map-embed{border-radius:var(--radius-l);overflow:hidden;box-shadow:var(--shadow-card);min-height:420px;}
+.map-embed iframe{width:100%;height:100%;min-height:420px;border:0;}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink);color:var(--cream);padding:80px 0 30px;}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;padding-bottom:60px;border-bottom:1px solid rgba(255,253,246,.1);}
+.footer-brand .logo{color:var(--cream);}
+.footer-brand p{margin-top:16px;color:rgba(255,253,246,.5);font-size:14px;line-height:1.6;max-width:280px;}
+.footer-col h5{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,253,246,.45);margin-bottom:18px;}
+.footer-col a{display:block;font-size:14.5px;color:rgba(255,253,246,.8);margin-bottom:12px;transition:color .25s;}
+.footer-col a:hover{color:var(--yellow);}
+.social-row{display:flex;gap:10px;margin-top:20px;}
+.social-row a{width:38px;height:38px;border-radius:50%;background:rgba(255,253,246,.08);display:flex;align-items:center;justify-content:center;}
+.social-row a:hover{background:var(--yellow);color:var(--ink);}
+.footer-bottom{padding-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  font-size:13px;color:rgba(255,253,246,.4);}
+.footer-bottom a{color:rgba(255,253,246,.4);}
+.footer-bottom a:hover{color:var(--yellow);}
+
+/* ============ ADMIN CRM ============ */
+#admin-app{display:none;min-height:100vh;background:#F4F2EC;font-family:'Manrope',sans-serif;}
+#admin-app.show{display:block;}
+.admin-login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--ink);}
+.admin-login-card{background:var(--white);padding:48px;border-radius:var(--radius-l);width:380px;box-shadow:var(--shadow-soft);}
+.admin-login-card .logo{justify-content:center;margin-bottom:6px;}
+.admin-login-card p.sub{text-align:center;color:var(--stone);font-size:13.5px;margin-bottom:30px;}
+.admin-login-card .hint{margin-top:16px;font-size:12px;color:var(--stone-light);text-align:center;}
+.admin-shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh;}
+.admin-sidebar{background:var(--ink);color:var(--cream);padding:28px 18px;display:flex;flex-direction:column;gap:6px;}
+.admin-sidebar .logo{color:var(--cream);margin-bottom:26px;padding:0 8px;font-size:21px;}
+.admin-nav-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;font-weight:600;
+  font-size:14px;color:rgba(255,253,246,.65);transition:.25s;}
+.admin-nav-item:hover{background:rgba(255,253,246,.06);color:var(--cream);}
+.admin-nav-item.active{background:var(--yellow);color:var(--ink);}
+.admin-sidebar .logout-btn{margin-top:auto;padding:12px 14px;border-radius:12px;color:rgba(255,253,246,.55);font-weight:600;font-size:13.5px;}
+.admin-sidebar .logout-btn:hover{color:var(--yellow);}
+.admin-main{padding:36px 44px;overflow-x:hidden;}
+.admin-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;}
+.admin-topbar h2{font-family:'Baloo 2',sans-serif;font-size:28px;}
+.admin-topbar .back-site{font-size:13px;font-weight:700;padding:10px 18px;border-radius:999px;background:var(--white);box-shadow:var(--shadow-card);}
+.admin-view{display:none;}
+.admin-view.active{display:block;}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:30px;}
+.kpi-card{background:var(--white);border-radius:var(--radius-m);padding:24px;box-shadow:var(--shadow-card);}
+.kpi-card span{font-size:12.5px;font-weight:700;color:var(--stone);text-transform:uppercase;letter-spacing:.04em;}
+.kpi-card b{display:block;font-family:'Baloo 2',sans-serif;font-size:30px;margin-top:8px;}
+.kpi-card .delta{font-size:12px;font-weight:700;color:#2C7A2C;margin-top:6px;display:inline-block;}
+.admin-panel{background:var(--white);border-radius:var(--radius-m);box-shadow:var(--shadow-card);padding:26px;margin-bottom:24px;}
+.admin-panel h4{font-family:'Baloo 2',sans-serif;font-size:18px;margin-bottom:18px;}
+.admin-table{width:100%;border-collapse:collapse;font-size:13.5px;}
+.admin-table th{text-align:left;padding:10px 12px;color:var(--stone);font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.04em;border-bottom:1px solid var(--line);}
+.admin-table td{padding:13px 12px;border-bottom:1px solid var(--line);}
+.admin-table tr:last-child td{border-bottom:none;}
+.badge{padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:800;display:inline-block;}
+.badge.new{background:#FFEFC2;color:#8A6A00;}
+.badge.progress{background:#DCEBFF;color:#1D5CB0;}
+.badge.ready{background:#E4F6E4;color:#2C7A2C;}
+.badge.done{background:#EFEFEF;color:#666;}
+.badge.confirmed{background:#E4F6E4;color:#2C7A2C;}
+.badge.pending{background:#FFEFC2;color:#8A6A00;}
+.badge.cancelled{background:#FBEAEA;color:#B23A3A;}
+.row-actions{display:flex;gap:8px;}
+.row-actions button{padding:6px 12px;border-radius:8px;font-size:11.5px;font-weight:700;background:#F1EFE7;}
+.row-actions button:hover{background:var(--yellow);}
+.admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.admin-form-grid .field input,.admin-form-grid .field select{background:#F7F6F1;}
+.status-select{padding:6px 10px;border-radius:8px;border:1px solid var(--line);font-size:12.5px;font-weight:700;background:#F7F6F1;}
+.crud-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap;}
+.crud-search{padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-size:13px;width:240px;background:#F7F6F1;}
+.pill-btn{padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--yellow);font-weight:700;font-size:13px;}
+.pill-btn:hover{opacity:.85;}
+.stock-off td{opacity:.45;}
+.tiny-thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;}
+@media(max-width:960px){
+  .admin-shell{grid-template-columns:1fr;}
+  .admin-sidebar{position:fixed;left:0;top:0;bottom:0;width:230px;transform:translateX(-100%);transition:.4s;z-index:50;}
+  .admin-sidebar.open{transform:translateX(0);}
+  .admin-main{padding:24px;}
+  .kpi-grid{grid-template-columns:1fr 1fr;}
+}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1080px){
+  .menu-grid{grid-template-columns:repeat(2,1fr);}
+  .about-grid{grid-template-columns:1fr;gap:40px;}
+  .about-media img{height:400px;}
+  .reserve-wrap{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .stat-item:nth-child(2){border-right:none;}
+}
+@media(max-width:760px){
+  .container{padding:0 20px;}
+  nav.main-nav{display:none;}
+  .burger{display:flex;}
+  .section{padding:80px 0;}
+  .menu-section{border-radius:32px;margin:0 12px;padding:70px 0;}
+  .menu-grid{grid-template-columns:1fr;}
+  .gallery-grid{columns:2 160px;}
+  .branch-carousel{height:auto;aspect-ratio:3/4;}
+  .branch-info{padding:28px;}
+  .branch-arrows{bottom:auto;top:20px;right:20px;}
+  .reserve-side,.reserve-form{padding:34px 26px;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;gap:34px;}
+  .admin-form-grid{grid-template-columns:1fr;}
+  .kpi-grid{grid-template-columns:1fr 1fr;}
+}
+/* ============ КОРЗИНА / ОФОРМЛЕНИЕ ЗАКАЗА ============ */
+.cart-pill{cursor:pointer;}
+.modal{position:fixed;inset:0;z-index:800;background:rgba(10,10,10,.6);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s ease;}
+.modal.open{opacity:1;visibility:visible;}
+.modal-card{background:var(--white);border-radius:var(--radius-l);box-shadow:var(--shadow-soft);width:min(560px,100%);
+  max-height:88vh;overflow-y:auto;padding:34px;position:relative;}
+.modal-card.wide{width:min(720px,100%);}
+.modal-card h3{font-family:'Baloo 2',sans-serif;font-size:26px;margin-bottom:6px;}
+.modal-card .modal-sub{color:var(--stone);font-size:14px;margin-bottom:22px;}
+.modal-close{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;background:#F1EFE7;
+  display:flex;align-items:center;justify-content:center;font-size:16px;}
+.modal-close:hover{background:var(--yellow);}
+.co-line{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);}
+.co-line-name{font-weight:700;font-size:14.5px;}
+.co-line-name span{display:block;font-weight:500;font-size:12.5px;color:var(--stone);}
+.co-line-sum{font-weight:800;font-size:14px;min-width:86px;text-align:right;}
+.co-qty{display:flex;align-items:center;gap:10px;}
+.co-qty button{width:30px;height:30px;border-radius:50%;background:#F1EFE7;font-weight:800;font-size:15px;line-height:1;}
+.co-qty button:hover{background:var(--yellow);}
+.co-qty b{min-width:20px;text-align:center;font-size:14px;}
+.co-empty{color:var(--stone);font-size:14.5px;padding:14px 0;}
+.co-total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 4px;}
+.co-total span{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--stone);}
+.co-total b{font-family:'Baloo 2',sans-serif;font-size:28px;}
+.co-hint{font-size:12.5px;color:var(--stone);margin-bottom:18px;}
+.checkbox-row{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-bottom:18px;}
+.checkbox-row input{width:18px;height:18px;accent-color:var(--ink);}
+
+/* ============ ФОРМА ОТЗЫВА ============ */
+.review-form{max-width:640px;margin:46px auto 0;background:var(--white);border-radius:var(--radius-m);
+  padding:30px;box-shadow:var(--shadow-card);}
+.review-form h4{font-family:'Baloo 2',sans-serif;font-size:20px;margin-bottom:4px;}
+.review-form .rf-sub{font-size:13.5px;color:var(--stone);margin-bottom:20px;}
+.test-avatar{width:48px;height:48px;border-radius:50%;background:var(--yellow);color:var(--ink);display:flex;
+  align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none;}
+
+/* ============ CRM: доп. элементы ============ */
+.cell-sub{font-size:12px;color:var(--stone);margin-top:3px;}
+.crm-modal{position:fixed;inset:0;z-index:820;background:rgba(10,10,10,.6);display:flex;align-items:center;
+  justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s ease;}
+.crm-modal.open{opacity:1;visibility:visible;}
+.crm-toast{position:fixed;bottom:26px;left:50%;translate:-50% 0;z-index:900;background:var(--ink);color:var(--yellow);
+  padding:14px 22px;border-radius:999px;font-weight:700;font-size:13.5px;box-shadow:var(--shadow-soft);
+  opacity:0;visibility:hidden;transform:translateY(14px);transition:.3s var(--ease);}
+.crm-toast.show{opacity:1;visibility:visible;transform:translateY(0);}
+.crm-toast.err{background:#B23A3A;color:#fff;}
+.admin-nav-item{position:relative;}
+.admin-nav-item[data-badge]:not([data-badge=""])::after{content:attr(data-badge);position:absolute;right:12px;
+  background:var(--yellow);color:var(--ink);font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px;}
+.week-chart{display:flex;align-items:flex-end;gap:14px;height:180px;padding-top:10px;}
+.wc-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px;}
+.wc-bar{width:100%;max-width:46px;min-height:4px;border-radius:8px 8px 4px 4px;background:var(--yellow);
+  transition:height .5s var(--ease);}
+.wc-col span{font-size:11.5px;font-weight:700;color:var(--stone);}
+.admin-panel .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.admin-panel .panel-head h4{margin-bottom:0;}
+.filter-select{padding:10px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:700;background:#F7F6F1;}
+.admin-panel{overflow-x:auto;}
+.hidden{display:none !important;}
+</style>
+</head>
+<body>
+
+<!-- ============ SITE ============ -->
+<div id="site-app">
+
+<header id="siteHeader">
+  <div class="container">
+    <a href="#top" class="logo"><span class="dot"></span>Наша Пицца</a>
+    <nav class="main-nav">
+      <a href="#top">Главная</a>
+      <a href="#menu">Меню</a>
+      <a href="#about">О нас</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#reserve" class="btn btn-ghost btn-sm">Забронировать</a>
+      <a href="#menu" class="btn btn-primary btn-sm">Заказать</a>
+      <button class="burger" id="burgerBtn" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-m" id="closeMobileNav">✕</button>
+  <a href="#top">Главная</a>
+  <a href="#menu">Меню</a>
+  <a href="#about">О нас</a>
+  <a href="#branches">Филиалы</a>
+  <a href="#reviews">Отзывы</a>
+  <a href="#contacts">Контакты</a>
+  <a href="#reserve" class="btn btn-secondary" style="margin-top:10px;">Забронировать столик</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-slides" id="heroSlides"></div>
+  <div class="hero-scrim"></div>
+  <button class="hero-nav-arrow prev" id="heroPrev">&#8592;</button>
+  <button class="hero-nav-arrow next" id="heroNext">&#8594;</button>
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-eyebrow">🍕 Из Италии с любовью</div>
+      <h1>Настоящая<br>итальянская пицца</h1>
+      <p class="sub">Из Италии с любовью</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-secondary">Посмотреть меню</a>
+        <a href="#reserve" class="btn btn-ghost-light">Забронировать столик</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots"></div>
+  <div class="scroll-cue"><span>scroll</span><div class="line"><i></i></div></div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-media reveal-scale">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Интерьер Наша Пицца" onerror="this.src='https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80'">
+        <div class="about-badge"><b>10+ лет</b><span>с настоящей Италией в сердце</span></div>
+      </div>
+      <div class="about-text">
+        <div class="eyebrow reveal">О нас</div>
+        <h2 class="reveal" style="font-family:'Baloo 2',sans-serif;font-size:clamp(30px,3.6vw,44px);line-height:1.1;margin-bottom:20px;">Пицца, которую готовят как для своей семьи</h2>
+        <p class="reveal">«Наша Пицца» — это тепло дровяной печи, тесто на медленной ферментации и рецепты, которые мы привезли прямо из Италии. Мы не идём на компромиссы: только свежие ингредиенты, только настоящая моцарелла, только любовь к делу.</p>
+        <div class="feature-list">
+          <div class="feature-item reveal"><div class="feature-check">✓</div><div><h4>Настоящие итальянские рецепты</h4><p>По traditional-рецептам из Неаполя и Рима</p></div></div>
+          <div class="feature-item reveal"><div class="feature-check">✓</div><div><h4>Свежие ингредиенты</h4><p>Закупаем каждое утро у проверенных поставщиков</p></div></div>
+          <div class="feature-item reveal"><div class="feature-check">✓</div><div><h4>Дровяная печь</h4><p>450°C и 90 секунд — секрет идеальной корочки</p></div></div>
+          <div class="feature-item reveal"><div class="feature-check">✓</div><div><h4>Доставка за 30 минут</h4><p>Горячая пицца у вашей двери — быстро и бережно</p></div></div>
+          <div class="feature-item reveal"><div class="feature-check">✓</div><div><h4>Более 1000 довольных гостей</h4><p>И это число растёт каждую неделю</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="section" id="menu">
+  <div class="container menu-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Меню</div>
+        <h2>Выбирайте с удовольствием</h2>
+        <p>От классической Маргариты до авторских пицц — каждое блюдо готовится на ваших глазах в дровяной печи.</p>
+      </div>
+      <div class="menu-tabs" id="menuTabs"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Галерея</div>
+      <h2>Атмосфера, которую хочется вернуть</h2>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ============ BRANCHES ============ -->
+<section class="section branches-section" id="branches">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Наши филиалы</div>
+      <div class="branches-count" id="branchesCount" data-s-branches>📍 Филиалы по городу</div>
+      <h2>Найдите ближайшую «Нашу Пиццу»</h2>
+      <p>Каждый филиал — со своей атмосферой, но с одинаковой любовью к тесту и печи.</p>
+    </div>
+    <div class="branch-carousel reveal-scale" id="branchCarousel"></div>
+    <div class="branch-thumbs" id="branchThumbs"></div>
+    <div class="branch-map reveal" id="branchMap"></div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="section stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item"><b data-count="10" data-suffix="+">0</b><span>лет опыта</span></div>
+      <div class="stat-item"><b data-count="5000" data-suffix="+">0</b><span>довольных клиентов</span></div>
+      <div class="stat-item"><b data-count="100" data-suffix="%">0</b><span>натуральные продукты</span></div>
+      <div class="stat-item"><b data-count="30" data-suffix=" мин">0</b><span>доставка</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-head reveal" style="margin-left:auto;margin-right:auto;text-align:center;">
+      <div class="eyebrow" style="justify-content:center;">Отзывы</div>
+      <h2>Нам доверяют гости</h2>
+    </div>
+    <div class="test-track-wrap">
+      <div class="test-track" id="testTrack"></div>
+    </div>
+    <div class="test-dots" id="testDots"></div>
+
+    <form class="review-form reveal" id="reviewForm">
+      <h4>Оставьте свой отзыв</h4>
+      <p class="rf-sub">Отзыв появится на сайте после проверки администратором.</p>
+      <div class="form-row">
+        <div class="field"><label>Имя</label><input type="text" id="rvName" required maxlength="80" placeholder="Как вас представить"></div>
+        <div class="field"><label>Оценка</label>
+          <select id="rvStars">
+            <option value="5" selected>★★★★★ — отлично</option>
+            <option value="4">★★★★ — хорошо</option>
+            <option value="3">★★★ — нормально</option>
+            <option value="2">★★ — так себе</option>
+            <option value="1">★ — плохо</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Отзыв</label><textarea id="rvText" required minlength="10" maxlength="1000" placeholder="Что понравилось, что можно улучшить"></textarea></div>
+      <button type="submit" class="reserve-submit">Отправить отзыв</button>
+      <div class="reserve-msg" id="reviewMsg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ RESERVATION ============ -->
+<section class="section" id="reserve">
+  <div class="container">
+    <div class="reserve-wrap reveal">
+      <div class="reserve-side">
+        <div>
+          <div class="eyebrow" style="color:rgba(21,21,21,.6);">Бронирование</div>
+          <h3>Забронируйте столик за пару кликов</h3>
+          <p>Выберите филиал, дату и время — мы подтвердим бронь в течение 15 минут.</p>
+        </div>
+        <div class="r-info">
+          <span>📞 <b data-s="phone">+7 (700) 123-45-67</b></span>
+          <span>🕒 Ежедневно, <b data-s="hours">10:00 – 23:00</b></span>
+          <span data-s-branches>📍 Филиалы по городу</span>
+        </div>
+      </div>
+      <div class="reserve-form">
+        <form id="reserveForm">
+          <div class="form-row">
+            <div class="field"><label>Имя</label><input type="text" id="resName" required maxlength="120" placeholder="Как к вам обращаться"></div>
+            <div class="field"><label>Телефон</label><input type="tel" id="resPhone" required placeholder="+7 (___) ___-__-__"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>Филиал</label>
+              <select id="resBranch" required></select>
+            </div>
+            <div class="field"><label>Гостей</label>
+              <select id="resGuests">
+                <option value="1">1 гость</option><option value="2" selected>2 гостя</option>
+                <option value="3">3 гостя</option><option value="4">4 гостя</option>
+                <option value="6">5–6 гостей</option><option value="8">7–8 гостей</option><option value="12">больше 8</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>Дата</label><input type="date" id="resDate" required></div>
+            <div class="field"><label>Время</label>
+              <select id="resTime" required><option value="">Выберите время</option></select>
+            </div>
+          </div>
+          <div class="field"><label>Комментарий</label><textarea id="resComment" maxlength="600" placeholder="Пожелания к столику, аллергии и т.д."></textarea></div>
+          <button type="submit" class="reserve-submit">Забронировать</button>
+          <div class="reserve-msg" id="reserveMsg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTS ============ -->
+<section class="section" id="contacts">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Контакты</div>
+      <h2>Мы всегда на связи</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-list reveal">
+        <div class="contact-row"><div class="c-icon">📍</div><div><b>Главный офис</b><span data-s="address">г. Астана, пр. Мангилик Ел, 22</span></div></div>
+        <div class="contact-row"><div class="c-icon">📞</div><div><b>Телефон</b><span data-s="phone">+7 (700) 123-45-67</span></div></div>
+        <div class="contact-row"><div class="c-icon">💬</div><div><b>WhatsApp</b><span data-s="whatsapp">+7 (700) 123-45-67</span></div></div>
+        <div class="contact-row"><div class="c-icon">📷</div><div><b>Instagram</b><span data-s="instagram">@nasha.pizza</span></div></div>
+        <div class="contact-row"><div class="c-icon">✉️</div><div><b>Email</b><span data-s="email">hello@nashapizza.kz</span></div></div>
+      </div>
+      <div class="map-embed reveal">
+        <iframe loading="lazy" src="https://maps.google.com/maps?q=51.1605,71.4704&z=13&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="dot"></span>Наша Пицца</a>
+        <p>Настоящая итальянская пицца из дровяной печи. Из Италии с любовью — с 2016 года.</p>
+        <div class="social-row">
+          <a href="#">IG</a><a href="#">WA</a><a href="#">FB</a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Навигация</h5>
+        <a href="#menu">Меню</a><a href="#about">О нас</a><a href="#branches">Филиалы</a><a href="#reviews">Отзывы</a>
+      </div>
+      <div class="footer-col"><h5>Гостям</h5>
+        <a href="#reserve">Бронирование</a><a href="#gallery">Галерея</a><a href="#contacts">Контакты</a>
+      </div>
+      <div class="footer-col"><h5>Компания</h5>
+        <a href="#admin" id="footerAdminLink">CRM для персонала</a><a href="#">Вакансии</a><a href="#">Франшиза</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Наша Пицца. Все права защищены.</span>
+      <span>Сделано с 🍕 и любовью к Италии</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /site-app -->
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lbClose">✕</button>
+  <button class="lightbox-nav prev" id="lbPrev">&#8592;</button>
+  <img src="" id="lbImg" alt="">
+  <button class="lightbox-nav next" id="lbNext">&#8594;</button>
+</div>
+
+<div class="cart-pill" id="cartPill">🛒 <span id="cartCount">0</span> в корзине</div>
+
+<!-- ============ ADMIN / CRM ============ -->
+<div id="admin-app">
+  <div class="admin-login" id="adminLoginScreen">
+    <div class="admin-login-card">
+      <div class="logo"><span class="dot"></span>Наша Пицца</div>
+      <p class="sub">Вход в панель администратора</p>
+      <form id="adminLoginForm">
+        <div class="field"><label>Логин</label><input type="text" id="adminUser" autocomplete="username" required></div>
+        <div class="field"><label>Пароль</label><input type="password" id="adminPass" autocomplete="current-password" placeholder="••••••••" required></div>
+        <button type="submit" class="reserve-submit" style="width:100%;">Войти</button>
+        <div class="reserve-msg" id="adminLoginMsg"></div>
+      </form>
+      <div class="hint">Доступ выдаёт администратор. Пароль меняется в CRM → Настройки.</div>
+      <div class="hint"><a href="#top" style="text-decoration:underline;">← Вернуться на сайт</a></div>
+    </div>
+  </div>
+
+  <div class="admin-shell" id="adminShell" style="display:none;">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="logo"><span class="dot"></span>Наша Пицца</div>
+      <div style="padding:0 10px 18px;font-size:12.5px;color:rgba(255,253,246,.45);font-weight:700;">Вы вошли как <span id="crmUserName">—</span></div>
+      <div class="admin-nav-item active" data-view="dashboard">📊 Dashboard</div>
+      <div class="admin-nav-item" data-view="menu">🍕 Меню</div>
+      <div class="admin-nav-item" data-view="reservations">📅 Бронирования</div>
+      <div class="admin-nav-item" data-view="orders">🛒 Заказы</div>
+      <div class="admin-nav-item" data-view="clients">👥 Клиенты</div>
+      <div class="admin-nav-item" data-view="reviews">⭐ Отзывы</div>
+      <div class="admin-nav-item" data-view="branches">🏙 Филиалы</div>
+      <div class="admin-nav-item" data-view="settings">⚙ Настройки</div>
+      <a href="#top" class="logout-btn">← Вернуться на сайт</a>
+      <div class="logout-btn" id="adminLogout">Выйти</div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h2 id="adminViewTitle">Dashboard</h2>
+        <a href="#top" class="back-site">Открыть сайт →</a>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div class="admin-view active" data-view="dashboard">
+        <div class="kpi-grid">
+          <div class="kpi-card"><span>Заказы сегодня</span><b id="kpiOrders">0</b><span class="delta" id="kpiHintOrders">—</span></div>
+          <div class="kpi-card"><span>Брони сегодня</span><b id="kpiReservations">0</b><span class="delta" id="kpiHintRes">—</span></div>
+          <div class="kpi-card"><span>Выручка сегодня</span><b id="kpiRevenue">0 ₸</b><span class="delta" id="kpiHintRevenue">—</span></div>
+          <div class="kpi-card"><span>Средний чек</span><b id="kpiAvg">0 ₸</b><span class="delta" id="kpiHintAvg">—</span></div>
+        </div>
+        <div class="admin-panel">
+          <h4>Выручка за 7 дней</h4>
+          <div class="week-chart" id="weekChart"></div>
+        </div>
+        <div class="admin-panel">
+          <h4>Популярные блюда (30 дней)</h4>
+          <table class="admin-table"><thead><tr><th>Блюдо</th><th>Категория</th><th>Заказов</th><th>Выручка</th></tr></thead>
+          <tbody id="popularDishesBody"></tbody></table>
+        </div>
+        <div class="admin-panel">
+          <h4>Последние клиенты</h4>
+          <table class="admin-table"><thead><tr><th>Имя</th><th>Телефон</th><th>Последний визит</th><th>Заказов</th></tr></thead>
+          <tbody id="recentClientsBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- MENU -->
+      <div class="admin-view" data-view="menu">
+        <div class="crud-toolbar">
+          <input class="crud-search" id="menuSearch" placeholder="Поиск блюда...">
+          <button class="pill-btn" id="addDishBtn">+ Добавить блюдо</button>
+        </div>
+        <div class="admin-panel">
+          <table class="admin-table"><thead><tr><th></th><th>Название</th><th>Категория</th><th>Цена</th><th>Статус</th><th></th></tr></thead>
+          <tbody id="adminMenuBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- RESERVATIONS -->
+      <div class="admin-view" data-view="reservations">
+        <div class="crud-toolbar">
+          <input class="crud-search" id="resSearch" placeholder="Поиск по имени или телефону...">
+          <select class="filter-select" id="resStatusFilter">
+            <option value="">Все статусы</option>
+            <option value="pending">Ожидают</option>
+            <option value="confirmed">Подтверждённые</option>
+            <option value="done">Завершённые</option>
+            <option value="cancelled">Отменённые</option>
+          </select>
+          <span style="font-size:12.5px;color:var(--stone);font-weight:700;">Слот закрывается, когда занято столиков = вместимость филиала</span>
+        </div>
+        <div class="admin-panel">
+          <table class="admin-table"><thead><tr><th>Гость</th><th>Филиал</th><th>Дата / время</th><th>Гостей</th><th>Статус</th><th></th></tr></thead>
+          <tbody id="adminResBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ORDERS -->
+      <div class="admin-view" data-view="orders">
+        <div class="crud-toolbar">
+          <input class="crud-search" id="ordersSearch" placeholder="Поиск по клиенту или телефону...">
+          <select class="filter-select" id="ordersStatusFilter">
+            <option value="">Все статусы</option>
+            <option value="new">Новые</option>
+            <option value="progress">Готовятся</option>
+            <option value="ready">Готовы</option>
+            <option value="done">Выданы</option>
+            <option value="cancelled">Отменённые</option>
+          </select>
+        </div>
+        <div class="admin-panel">
+          <table class="admin-table"><thead><tr><th>№</th><th>Клиент</th><th>Состав и доставка</th><th>Сумма</th><th>Статус</th></tr></thead>
+          <tbody id="adminOrdersBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- CLIENTS -->
+      <div class="admin-view" data-view="clients">
+        <div class="crud-toolbar">
+          <input class="crud-search" id="clientsSearch" placeholder="Поиск по имени или телефону...">
+          <span style="font-size:12.5px;color:var(--stone);font-weight:700;">Клиенты создаются автоматически при заказе или брони</span>
+        </div>
+        <div class="admin-panel">
+          <table class="admin-table"><thead><tr><th>Имя</th><th>Телефон</th><th>Email</th><th>Заказов</th><th>Броней</th><th>Сумма покупок</th><th></th></tr></thead>
+          <tbody id="adminClientsBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- REVIEWS -->
+      <div class="admin-view" data-view="reviews">
+        <div class="admin-panel">
+          <table class="admin-table"><thead><tr><th>Гость</th><th>Оценка</th><th>Текст</th><th>Статус</th><th></th></tr></thead>
+          <tbody id="adminReviewsBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- BRANCHES -->
+      <div class="admin-view" data-view="branches">
+        <div class="crud-toolbar">
+          <span style="font-size:12.5px;color:var(--stone);font-weight:700;">Вместимость влияет на доступность слотов брони</span>
+          <button class="pill-btn" id="addBranchBtn">+ Добавить филиал</button>
+        </div>
+        <div class="admin-panel">
+          <table class="admin-table"><thead><tr><th></th><th>Филиал</th><th>Адрес</th><th>Время работы</th><th>Столиков</th><th>Показ на сайте</th><th></th></tr></thead>
+          <tbody id="adminBranchesBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="admin-view" data-view="settings">
+        <form class="admin-panel" style="max-width:720px;" id="settingsForm">
+          <h4>Основные настройки сайта</h4>
+          <div class="admin-form-grid">
+            <div class="field"><label>Название кафе</label><input type="text" id="set_cafe_name"></div>
+            <div class="field"><label>Телефон</label><input type="text" id="set_phone"></div>
+            <div class="field"><label>WhatsApp</label><input type="text" id="set_whatsapp"></div>
+            <div class="field"><label>Email</label><input type="text" id="set_email"></div>
+            <div class="field"><label>Адрес (главный)</label><input type="text" id="set_address"></div>
+            <div class="field"><label>Instagram</label><input type="text" id="set_instagram"></div>
+            <div class="field"><label>Время работы</label><input type="text" id="set_hours"></div>
+            <div class="field"><label>Доставка, минут</label><input type="number" id="set_delivery_minutes" min="0"></div>
+            <div class="field"><label>Мин. сумма заказа, ₸</label><input type="number" id="set_min_order" min="0"></div>
+            <div class="field"><label>Время для брони (через запятую)</label><input type="text" id="set_reservation_times" placeholder="12:00,13:00,18:00"></div>
+            <div class="field"><label>Категории меню (через запятую)</label><input type="text" id="set_categories" placeholder="Пицца,Паста,Напитки"></div>
+          </div>
+          <button type="submit" class="pill-btn">Сохранить изменения</button>
+        </form>
+
+        <form class="admin-panel" style="max-width:480px;" id="passwordForm">
+          <h4>Смена пароля</h4>
+          <div class="field"><label>Текущий пароль</label><input type="password" id="pwCurrent" autocomplete="current-password" required></div>
+          <div class="field"><label>Новый пароль (минимум 6 символов)</label><input type="password" id="pwNew" autocomplete="new-password" minlength="6" required></div>
+          <button type="submit" class="pill-btn">Обновить пароль</button>
+          <div class="reserve-msg" id="passwordMsg"></div>
+        </form>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ ОФОРМЛЕНИЕ ЗАКАЗА ============ -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-card wide">
+    <button class="modal-close" id="checkoutClose" type="button">✕</button>
+    <h3>Ваш заказ</h3>
+    <p class="modal-sub">Проверьте состав и оставьте контакты — менеджер позвонит для подтверждения.</p>
+
+    <div id="checkoutItems"></div>
+    <div class="co-total"><span>Итого</span><b id="checkoutTotal">0 ₸</b></div>
+    <div class="co-hint" id="checkoutHint"></div>
+
+    <form id="checkoutForm">
+      <div class="form-row">
+        <div class="field"><label>Имя</label><input type="text" id="coName" required maxlength="120" placeholder="Как к вам обращаться"></div>
+        <div class="field"><label>Телефон</label><input type="tel" id="coPhone" required placeholder="+7 (___) ___-__-__"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Способ получения</label>
+          <select id="coType">
+            <option value="delivery" selected>Доставка</option>
+            <option value="pickup">Самовывоз</option>
+          </select>
+        </div>
+        <div class="field"><label>Филиал</label><select id="coBranch"></select></div>
+      </div>
+      <div class="field" id="coAddressField"><label>Адрес доставки</label><input type="text" id="coAddress" maxlength="300" placeholder="Улица, дом, квартира"></div>
+      <div class="field"><label>Комментарий</label><textarea id="coComment" maxlength="600" placeholder="Домофон, время доставки, пожелания"></textarea></div>
+      <button type="submit" class="reserve-submit" id="checkoutSubmit">Оформить заказ</button>
+      <div class="reserve-msg" id="checkoutMsg"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ CRM: БЛЮДО ============ -->
+<div class="crm-modal" id="dishModal">
+  <div class="modal-card">
+    <button class="modal-close" id="dishModalClose" type="button">✕</button>
+    <h3 id="dishModalTitle">Новое блюдо</h3>
+    <p class="modal-sub">Изменения сразу появляются в меню на сайте.</p>
+    <form id="dishForm">
+      <input type="hidden" id="dishId">
+      <div class="form-row">
+        <div class="field"><label>Название</label><input type="text" id="dishName" required maxlength="120"></div>
+        <div class="field"><label>Категория</label><input type="text" id="dishCat" list="dishCatList" required maxlength="60">
+          <datalist id="dishCatList">
+            <option value="Пицца"></option><option value="Паста"></option><option value="Закуски"></option>
+            <option value="Напитки"></option><option value="Десерты"></option>
+          </datalist>
+        </div>
+      </div>
+      <div class="field"><label>Описание</label><textarea id="dishDesc" maxlength="400"></textarea></div>
+      <div class="form-row">
+        <div class="field"><label>Цена, ₸</label><input type="number" id="dishPrice" min="0" required></div>
+        <div class="field"><label>Метка (Хит, Острая…)</label><input type="text" id="dishTag" maxlength="40"></div>
+      </div>
+      <div class="field"><label>Ссылка на фото</label><input type="url" id="dishImg" maxlength="600" placeholder="https://…"></div>
+      <label class="checkbox-row"><input type="checkbox" id="dishStock" checked> Показывать в меню (есть в наличии)</label>
+      <button type="submit" class="reserve-submit">Сохранить</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ CRM: ФИЛИАЛ ============ -->
+<div class="crm-modal" id="branchModal">
+  <div class="modal-card">
+    <button class="modal-close" id="branchModalClose" type="button">✕</button>
+    <h3 id="branchModalTitle">Новый филиал</h3>
+    <p class="modal-sub">Координаты X/Y — положение метки на схеме города (в процентах).</p>
+    <form id="branchForm">
+      <input type="hidden" id="branchId">
+      <div class="form-row">
+        <div class="field"><label>Название</label><input type="text" id="branchName" required maxlength="120"></div>
+        <div class="field"><label>Телефон</label><input type="text" id="branchPhone" maxlength="40"></div>
+      </div>
+      <div class="field"><label>Адрес</label><input type="text" id="branchAddress" maxlength="300"></div>
+      <div class="form-row">
+        <div class="field"><label>Время работы</label><input type="text" id="branchHours" maxlength="60"></div>
+        <div class="field"><label>Столиков (вместимость)</label><input type="number" id="branchTables" min="1" max="500"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Метка X, %</label><input type="number" id="branchMapX" min="2" max="96"></div>
+        <div class="field"><label>Метка Y, %</label><input type="number" id="branchMapY" min="2" max="96"></div>
+      </div>
+      <div class="field"><label>Ссылка на фото</label><input type="url" id="branchImg" maxlength="600" placeholder="https://…"></div>
+      <label class="checkbox-row"><input type="checkbox" id="branchVisible" checked> Показывать на сайте</label>
+      <button type="submit" class="reserve-submit">Сохранить</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ CRM: КЛИЕНТ ============ -->
+<div class="crm-modal" id="clientModal">
+  <div class="modal-card">
+    <button class="modal-close" id="clientModalClose" type="button">✕</button>
+    <h3>Карточка клиента</h3>
+    <p class="modal-sub">Телефон — уникальный ключ клиента в базе.</p>
+    <form id="clientForm">
+      <input type="hidden" id="clientId">
+      <div class="form-row">
+        <div class="field"><label>Имя</label><input type="text" id="clientName" required maxlength="120"></div>
+        <div class="field"><label>Телефон</label><input type="text" id="clientPhone" required maxlength="40"></div>
+      </div>
+      <div class="field"><label>Email</label><input type="email" id="clientEmail" maxlength="160"></div>
+      <div class="field"><label>Заметка</label><textarea id="clientNote" maxlength="500" placeholder="Любимая пицца, аллергии, скидка…"></textarea></div>
+      <button type="submit" class="reserve-submit">Сохранить</button>
+    </form>
+  </div>
+</div>
+
+<div class="crm-toast" id="crmToast"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/site.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
